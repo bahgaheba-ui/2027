@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — ℳ𝒶𝓁𝒶𝓀 ✨</title>
+  <style>
+    :root {
+      --bg-dark: #110408;
+      --bg-wine: #3d0c19;
+      --gold: #ebd59d;
+      --gold-dim: #bfa167;
+      --cream: #fbf4e4;
+      --ink: #4a121d;
+      --wine: #6b1428;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, var(--bg-wine), var(--bg-dark) 70%);
+      color: var(--gold);
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    section {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 18px 76px;
+    }
+    section.active { display: flex; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+    button {
+      background: var(--wine); color: var(--gold);
+      border: 1px solid rgba(235,213,157,0.45);
+      padding: 11px 24px; border-radius: 999px;
+      font-size: 0.98rem; cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.ghost { background: transparent; color: #e8d5b0; }
+    button.gold-btn {
+      background: linear-gradient(180deg, #ebd089, #cfa657);
+      color: #2c0912; font-weight: 700; font-size: 1.2rem; padding: 12px 36px; border: none;
+    }
+
+    .quiz-card {
+      background: rgba(58,12,24,0.92); border: 1px solid rgba(235,213,157,0.3);
+      border-radius: 18px; padding: 28px 22px; width: 100%; max-width: 430px;
+    }
+    .step-tag { font-size: 0.85rem; color: var(--gold-dim); margin-bottom: 10px; }
+    .question-text { font-size: 1.25rem; margin-bottom: 18px; color: #fff; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { width: 100%; border-radius: 12px; background: rgba(17,4,8,0.65); }
+    .feedback { min-height: 26px; margin-top: 10px; color: var(--gold); }
+
+    .year-big { font-size: clamp(3.5rem, 11vw, 5rem); letter-spacing: 6px; color: var(--gold); font-weight: 700; }
+    .sub-gold { letter-spacing: 5px; font-size: 0.85rem; color: var(--gold-dim); margin: 8px 0 12px; }
+    .divider-line { width: 100%; max-width: 380px; height: 1px; background: rgba(235,213,157,0.35); margin: 16px 0; }
+    .timer { display: flex; gap: 10px; justify-content: center; direction: ltr; }
+    .flip-box {
+      background: #420f1d; border: 1px solid rgba(235,213,157,0.28); border-radius: 10px;
+      width: 72px; height: 76px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.1rem; color: #fff; font-weight: 700;
+    }
+    .lbl { font-size: 0.8rem; color: var(--gold-dim); margin-top: 6px; }
+
+    #sec-welcome { background: radial-gradient(circle at top, #0d1d42, #050914 75%); }
+
+    .envelope-wrap {
+      cursor: pointer; width: 310px; height: 200px; margin: 20px 0 14px;
+      background: linear-gradient(145deg, #74162c, #590f20); border-radius: 10px;
+      border: 1px solid rgba(235,213,157,0.35); position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wax-seal {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5df9c, #c49b4a);
+      display: flex; align-items: center; justify-content: center; font-size: 1.9rem; color: #5c3e10;
+    }
+
+    .letter-card {
+      background: var(--cream); color: var(--ink); width: 100%; max-width: 410px;
+      border-radius: 12px; padding: 34px 24px; text-align: right;
+    }
+    .letter-card h3 { font-size: 1.7rem; color: #7a1b31; margin-bottom: 14px; direction: ltr; }
+    .letter-card p { line-height: 2; font-size: 1.05rem; white-space: pre-line; }
+
+    .memories-wrap {
+      display: flex; gap: 16px; overflow-x: auto; max-width: 100%; padding: 16px 8px 24px;
+    }
+    .polaroid {
+      background: #fff; color: var(--ink); padding: 10px 10px 16px; border-radius: 4px;
+      min-width: 230px; max-width: 250px; flex-shrink: 0;
+    }
+    .polaroid img, .polaroid video {
+      width: 100%; height: 250px; object-fit: cover; display: block; margin-bottom: 10px; background: #efe6d8;
+    }
+
+    #sec-sky { background: radial-gradient(circle at top, #0d1d42, #050914 75%); }
+    .sky-card {
+      border: 1px dashed rgba(212,180,106,0.55); border-radius: 16px;
+      padding: 20px; max-width: 340px; width: 100%; margin: 12px 0 18px;
+    }
+    .months-ring { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 360px; }
+    .month-star { padding: 7px 11px; font-size: 0.85rem; }
+
+    #musicBtn {
+      position: fixed; bottom: 14px; left: 14px; z-index: 50;
+      padding: 8px 14px; font-size: 0.82rem; background: rgba(17,4,8,0.85);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+  <button id="musicBtn" class="ghost" onclick="toggleMusic()">🎵 Die With A Smile</button>
+
+  <section id="sec-quiz" class="active">
+    <div class="quiz-card">
+      <div class="step-tag" id="stepTag">سؤال 1 من 3</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </section>
+
+  <section id="sec-countdown">
+    <div class="year-big">2027</div>
+    <div class="sub-gold">NEW YEAR</div>
+    <h2 style="color:#fff;">العد التنازلي</h2>
+    <div class="divider-line"></div>
+    <div class="timer">
+      <div><div class="flip-box" id="d">00</div><div class="lbl">يوم</div></div>
+      <div><div class="flip-box" id="h">00</div><div class="lbl">ساعة</div></div>
+      <div><div class="flip-box" id="m">00</div><div class="lbl">دقيقة</div></div>
+      <div><div class="flip-box" id="s">00</div><div class="lbl">ثانية</div></div>
+    </div>
+    <div class="divider-line"></div>
+    <p id="statusNote" style="color:#e2d4b8;max-width:380px;">الهدية الحقيقية بتتفتح ليلة 31 ديسمبر الساعة 12 منتصف الليل.</p>
+    <div class="actions">
+      <button id="unlockBtn" onclick="go('sec-welcome')" disabled>افتحي الهدية</button>
+      <button class="ghost" onclick="go('sec-welcome')">معاينة سريعة</button>
+    </div>
+  </section>
+
+  <section id="sec-welcome">
+    <div style="font-size:clamp(2.3rem,8vw,3.8rem);color:#cfd6e4;">Happy New Year</div>
+    <h2 style="color:var(--gold);margin-top:14px;font-size:2.3rem;direction:ltr;">ℳ𝒶𝓁𝒶𝓀 ✨</h2>
+    <div class="actions"><button onclick="go('sec-envelope')">كمّلي</button></div>
+  </section>
+
+  <section id="sec-envelope">
+    <h2 style="color:#fff;">إلى ملك</h2>
+    <div class="envelope-wrap" onclick="go('sec-letter')">
+      <div class="wax-seal">✳</div>
+    </div>
+    <p style="color:var(--gold-dim);">دوسي على الظرف</p>
+  </section>
+
+  <section id="sec-letter">
+    <div class="letter-card">
+      <h3>ℳ𝒶𝓁𝒶𝓀 ✨</h3>
+      <p>ملك والله مش عارفه اقولك اي بس انا لازم اقولك كلام كيوت عمتا كل سنه وانتي طيبه واتمني ان انا وانتي نبقا مهندسين قد الدنيا ويارب نحقق احلامنا ويارب نفضل مع بعض للابد من غير ملل ولا اي حاجه تفرقنا بجد يارب كل اللي عاوزه اقولهولك اني بحبك اوي فعلا وبمووووووووووت فيكي يا قلبي ❤️</p>
+      <div style="margin-top:16px;font-weight:700;color:#7a1b31;">مي</div>
+    </div>
+    <div class="actions">
+      <button onclick="go('sec-memories')">ذكريات السنة</button>
+      <button class="ghost" onclick="go('sec-envelope')">رجوع</button>
+    </div>
+  </section>
+
+  <section id="sec-memories">
+    <h2 style="color:#fff;margin-bottom:12px;">ذكريات السنة</h2>
+    <div class="memories-wrap" id="memoriesWrap"></div>
+    <div class="actions">
+      <button onclick="go('sec-sky')">سما 2026 ✦</button>
+      <button class="ghost" onclick="go('sec-letter')">رجوع</button>
+    </div>
+  </section>
+
+  <section id="sec-sky">
+    <div class="sub-gold">OUR SKY</div>
+    <h2 style="color:#fff;">سما 2026</h2>
+    <div class="sky-card">
+      <div id="skyTitle" style="color:#f5ebd6;margin-bottom:10px;">كل نجمة شهر من السنة.. دوس عليها</div>
+      <img id="skyImg" alt="" style="display:none;width:100%;height:210px;object-fit:cover;border-radius:10px;" />
+    </div>
+    <div class="months-ring" id="monthsRing"></div>
+    <div id="skyCounter" style="color:var(--gold-dim);margin-top:12px;">0 / 12</div>
+    <div class="actions">
+      <button onclick="go('sec-ending')">النهاية ✨</button>
+      <button class="ghost" onclick="go('sec-memories')">رجوع</button>
+    </div>
+  </section>
+
+  <section id="sec-ending">
+    <h2 style="color:#fff;font-size:2.6rem;">نكمّل 2027 سوا؟</h2>
+    <div class="actions"><button class="gold-btn" onclick="celebrate()">أكيد</button></div>
+    <p id="finalReply" style="margin-top:16px;min-height:26px;"></p>
+    <div style="margin-top:28px;">
+      <div style="color:var(--gold-dim);">معمولة بحب</div>
+      <div style="font-size:2.5rem;color:#fff;margin:6px 0;">Welcome 2027</div>
+      <p style="color:#d8c9ac;">2027 جاية.. ومستنية أعيشها معاكي يا لوكا.</p>
+    </div>
+    <div class="actions"><button class="ghost" onclick="go('sec-countdown')">رجوع للبداية</button></div>
+  </section>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      const targetSec = document.getElementById(id);
+      if (targetSec) targetSec.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // أغنية Die With A Smile (ملف song.mp3 جوه الفولدر)
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    bgMusic.volume = 0.75;
+    let musicOn = false;
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicOn = true;
+          musicBtn.textContent = '⏸️ وقّفي الأغنية';
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicOn = false;
+        musicBtn.textContent = '🎵 Die With A Smile';
+      }
+    }
+    document.addEventListener('click', () => {
+      if (!musicOn && bgMusic.paused) toggleMusic();
+    }, { once: true });
+
+    // الأسئلة
+    const QUESTIONS = [
+      { q: 'حبتيني قد اي يا لوكا؟', options: ['قد الدنيا', 'قد البحر وسمكاته', 'بحبك جداااااا'], correct: null, wrongMsg: '' },
+      { q: 'بقالنا مع بعض قد إيه؟', options: ['5 سنين', '6 سنين', '7 سنين'], correct: 1, wrongMsg: 'ركزي يا لوكا، فكّري تاني 😄' },
+      { q: 'مي بتحبك ولا لا هههه؟', options: ['لا خالص', 'مبتحبنيش'], correct: null, wrongMsg: '' }
+    ];
+    let qIndex = 0;
+
+    function renderQuestion() {
+      const item = QUESTIONS[qIndex];
+      document.getElementById('stepTag').textContent = `سؤال ${qIndex + 1} من ${QUESTIONS.length}`;
+      document.getElementById('questionText').textContent = item.q;
+      const box = document.getElementById('optionsBox');
+      box.innerHTML = '';
+      document.getElementById('feedback').textContent = '';
+      item.options.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (item.correct !== null && idx !== item.correct) {
+            document.getElementById('feedback').textContent = item.wrongMsg;
+            return;
+          }
+          qIndex++;
+          if (qIndex < QUESTIONS.length) renderQuestion();
+          else go('sec-countdown');
+        };
+        box.appendChild(b);
+      });
+    }
+    renderQuestion();
+
+    // الصور + الفيديو
+    const exts = ['.jpeg', '.jpg', '.png', '.webp'];
+    const wrap = document.getElementById('memoriesWrap');
+    for (let i = 1; i <= 22; i++) {
+      const card = document.createElement('div');
+      card.className = 'polaroid';
+      const img = document.createElement('img');
+      let e = 0;
+      img.src = `${i}${exts[e]}`;
+      img.onerror = () => { e++; if (e < exts.length) img.src = `${i}${exts[e]}`; };
+      const lbl = document.createElement('div');
+      lbl.textContent = `Memory ${i}`;
+      card.append(img, lbl);
+      wrap.appendChild(card);
+    }
+    const vidCard = document.createElement('div');
+    vidCard.className = 'polaroid';
+    vidCard.innerHTML = `<video src="video.mp4" controls playsinline preload="metadata"></video><div>Video Memory</div>`;
+    wrap.appendChild(vidCard);
+    const vid = vidCard.querySelector('video');
+    vid.addEventListener('play', () => { if (!bgMusic.paused) bgMusic.pause(); });
+
+    // سما 2026
+    const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const opened = new Set();
+    const ring = document.getElementById('monthsRing');
+    MONTHS.forEach((code, idx) => {
+      const b = document.createElement('button');
+      b.className = 'ghost month-star';
+      b.textContent = `✦ ${code}`;
+      b.onclick = () => {
+        opened.add(code);
+        document.getElementById('skyTitle').textContent = `${code} — ذكرى ${idx + 1}`;
+        const img = document.getElementById('skyImg');
+        let e = 0;
+        img.src = `${idx + 1}${exts[e]}`;
+        img.onerror = () => { e++; if (e < exts.length) img.src = `${idx + 1}${exts[e]}`; };
+        img.style.display = 'block';
+        document.getElementById('skyCounter').textContent = `${opened.size} / 12`;
+      };
+      ring.appendChild(b);
+    });
+
+    function celebrate() {
+      document.getElementById('finalReply').textContent = 'أحلى قرار! ربنا يخليكي ليا يا ملك ❤️✨';
+    }
+
+    // العد التنازلي
+    const target = new Date('2027-01-01T00:00:00+02:00').getTime();
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        ['d','h','m','s'].forEach(id => document.getElementById(id).textContent = '00');
+        document.getElementById('unlockBtn').disabled = false;
+        document.getElementById('statusNote').textContent = 'وصلنا 2027! تقدري تفتحي الهدية دلوقتي.';
+        return;
+      }
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
